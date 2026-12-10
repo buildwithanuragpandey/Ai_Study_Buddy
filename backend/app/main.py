@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
 
 from app.api import (
     adaptive,
@@ -17,7 +18,8 @@ from app.api import (
 from app.core.config import get_settings
 from app.core.logging import logger
 from app.core.rate_limit import enforce_rate_limit
-from app.db.session import init_db
+from app.db.session import SessionLocal, init_db
+from app.services.ai_provider import ai_provider
 
 settings = get_settings()
 
@@ -48,6 +50,29 @@ app.add_middleware(
 @app.get("/health", tags=["Health"])
 def health_check():
     return {"status": "ok", "service": settings.APP_NAME, "version": "2.0.0"}
+
+
+@app.get("/ready", tags=["Health"])
+def readiness_check():
+    db_ok = False
+    try:
+        with SessionLocal() as db:
+            db.execute(text("SELECT 1"))
+            db_ok = True
+    except Exception:
+        db_ok = False
+
+    provider_info = ai_provider.status()
+    return {
+        "status": "ready" if db_ok else "degraded",
+        "database": "connected" if db_ok else "error",
+        "storage_backend": "supabase" if settings.supabase_configured else "local_sqlite",
+        "ai_providers": {
+            "watsonx_configured": provider_info["watsonx_configured"],
+            "groq_configured": provider_info["groq_configured"],
+            "local_fallback_available": True,
+        },
+    }
 
 
 api_deps = [Depends(enforce_rate_limit)]

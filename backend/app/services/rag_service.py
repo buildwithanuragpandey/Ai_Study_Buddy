@@ -10,7 +10,9 @@ from pypdf import PdfReader
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
+from app.core.logging import logger
 from app.db.models import DocumentChunk, UploadedDocument
+from app.db.supabase_client import get_supabase_client
 from app.services.ai_provider import ai_provider
 from app.services.guardrails import guardrails_service
 
@@ -103,12 +105,27 @@ class RAGService:
             raise ValueError(err)
 
         settings = get_settings()
-        upload_dir = Path(settings.UPLOAD_DIR) / user_id
-        upload_dir.mkdir(parents=True, exist_ok=True)
         safe_name = re.sub(r"[^a-zA-Z0-9._-]", "_", os.path.basename(filename))
-        storage_path = str(upload_dir / safe_name)
-        with open(storage_path, "wb") as f:
-            f.write(content)
+        storage_path = f"{user_id}/{safe_name}"
+
+        sb = get_supabase_client()
+        if sb is not None:
+            try:
+                sb.storage.from_("study-materials").upload(
+                    path=storage_path,
+                    file=content,
+                    file_options={"content-type": mime, "upsert": "true"},
+                )
+            except Exception as exc:
+                logger.warning("Supabase Storage upload failed, falling back to local disk", extra={"extra_data": {"error": str(exc)}})
+                sb = None
+
+        if sb is None:
+            upload_dir = Path(settings.UPLOAD_DIR) / user_id
+            upload_dir.mkdir(parents=True, exist_ok=True)
+            storage_path = str(upload_dir / safe_name)
+            with open(storage_path, "wb") as f:
+                f.write(content)
 
         doc = UploadedDocument(
             user_id=user_id,
