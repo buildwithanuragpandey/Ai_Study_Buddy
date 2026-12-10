@@ -138,3 +138,4 @@ def list_assignments(user: UserAccount = Depends(get_current_user), db: Session 
         {"id": a.id, "class_id": a.class_id, "title": a.title, "topic": a.topic, "difficulty": a.difficulty}
         for a in rows
     ]
+

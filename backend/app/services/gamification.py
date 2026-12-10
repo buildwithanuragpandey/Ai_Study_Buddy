@@ -172,3 +172,4 @@ class GamificationService:
 
 
 gamification_service = GamificationService()
+

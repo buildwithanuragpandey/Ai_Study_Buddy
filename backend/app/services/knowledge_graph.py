@@ -90,3 +90,4 @@ class KnowledgeGraphService:
 
 
 knowledge_graph_service = KnowledgeGraphService()
+

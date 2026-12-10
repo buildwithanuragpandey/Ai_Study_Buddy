@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { FileText, Send, ShieldAlert, Trash2, Upload } from "lucide-react";
 import { apiRequest } from "@/lib/api";
 import { Button, Card } from "@/components/ui/Card";
+import { Markdown } from "@/components/ui/Markdown";
 
 export const MaterialsPage: React.FC = () => {
   const qc = useQueryClient();
@@ -166,7 +167,7 @@ export const MaterialsPage: React.FC = () => {
                   <span>Groundedness: {Math.round((ragResult.groundedness_score || 0) * 100)}%</span>
                 )}
               </div>
-              <div className="whitespace-pre-wrap">{ragResult.answer}</div>
+              <Markdown content={ragResult.answer} />
               {ragResult.citations?.length > 0 && (
                 <div className="pt-2 border-t border-slate-200 dark:border-slate-700 space-y-1.5">
                   <div className="text-xs font-semibold">Source Excerpts</div>
@@ -184,9 +185,9 @@ export const MaterialsPage: React.FC = () => {
           )}
 
           {summaryText && (
-            <div className="rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50/40 dark:bg-brand-950/20 p-4 text-sm whitespace-pre-wrap">
+            <div className="rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50/40 dark:bg-brand-950/20 p-4 text-sm">
               <div className="text-xs font-semibold text-brand-700 dark:text-brand-300 mb-1">Document Summary</div>
-              {summaryText}
+              <Markdown content={summaryText} />
             </div>
           )}
         </Card>
@@ -194,3 +195,4 @@ export const MaterialsPage: React.FC = () => {
     </div>
   );
 };
+

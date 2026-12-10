@@ -135,3 +135,4 @@ def review_flashcard(
         "easiness_factor": card.easiness_factor,
         "next_review_at": card.next_review_at.isoformat(),
     }
+

@@ -149,3 +149,4 @@ def quiz_from_document(
         question_type="mcq",
         source_document_id=doc.id,
     )
+

@@ -64,3 +64,4 @@ def list_safety_events(
         }
         for e in events
     ]
+

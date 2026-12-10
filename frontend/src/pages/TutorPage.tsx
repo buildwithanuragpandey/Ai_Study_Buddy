@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Bot, Code2, FileSearch, GraduationCap, Lightbulb, RefreshCw, Send, ShieldAlert } from "lucide-react";
 import { apiRequest } from "@/lib/api";
 import { Button, Card } from "@/components/ui/Card";
+import { Markdown } from "@/components/ui/Markdown";
 
 const MODES = [
   { id: "concept", label: "Concept Tutor", desc: "Multi-level explanations & analogies", icon: Lightbulb },
@@ -123,13 +124,13 @@ export const TutorPage: React.FC = () => {
           {messages.map((m, idx) => (
             <div key={idx} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
               <div
-                className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm whitespace-pre-wrap ${
+                className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm ${
                   m.role === "user"
-                    ? "bg-brand-600 text-white"
+                    ? "bg-brand-600 text-white whitespace-pre-wrap"
                     : "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100"
                 }`}
               >
-                {m.content}
+                {m.role === "user" ? m.content : <Markdown content={m.content} />}
                 {m.role === "assistant" && (m.provider || (m.flags && m.flags.length > 0)) && (
                   <div className="mt-2 pt-2 border-t border-slate-200/50 dark:border-slate-700/50 flex flex-wrap items-center gap-2 text-[10px] text-slate-500">
                     {m.provider && <span>Provider: {m.provider}</span>}
@@ -160,3 +161,4 @@ export const TutorPage: React.FC = () => {
     </div>
   );
 };
+

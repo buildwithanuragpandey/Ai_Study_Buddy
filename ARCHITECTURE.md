@@ -62,3 +62,4 @@ AI Study Buddy 2.0 uses a clean, modular **two-tier client-server architecture**
 - **Preserve `app.py`**: Original Streamlit app remains intact in the repo root and runnable via `streamlit run app.py`.
 - **Database Compatibility**: `supabase/migrations/001_initial_schema.sql` preserves `user_stats` and `study_logs` while adding normalized v2.0 tables (`profiles`, `user_roles`, `subjects`, `topics`, `topic_prerequisites`, `topic_mastery`, `uploaded_documents`, `document_chunks`, `quizzes`, `quiz_attempts`, `flashcards`, `flashcard_reviews`, `study_roadmaps`, `xp_transactions`, `safety_events`, `classes`, `class_members`, `assignments`, etc.) with strict RLS policies.
 - **Data Migration**: Existing `user_stats` and `study_logs` rows are automatically read and surfaced in v2.0 Analytics and Gamification.
+

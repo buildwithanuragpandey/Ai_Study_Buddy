@@ -113,3 +113,4 @@ def update_me(
         "daily_goal_minutes": user.daily_goal_minutes,
         "preferred_level": user.preferred_level,
     }
+

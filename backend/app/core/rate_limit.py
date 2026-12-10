@@ -37,3 +37,4 @@ async def enforce_rate_limit(request: Request) -> None:
     auth_header = request.headers.get("authorization", "")[:24]
     key = f"{client_host}:{auth_header}"
     rate_limiter.check(key)
+

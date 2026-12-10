@@ -97,3 +97,4 @@ def quiz_history(user: UserAccount = Depends(get_current_user), db: Session = De
         }
         for a, topic, difficulty in rows
     ]
+

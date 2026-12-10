@@ -55,3 +55,4 @@ def leaderboard(user: UserAccount = Depends(get_current_user), db: Session = Dep
 @router.get("/analytics")
 def analytics(user: UserAccount = Depends(get_current_user), db: Session = Depends(get_db)):
     return gamification_service.get_weekly_analytics(db, user.id)
+

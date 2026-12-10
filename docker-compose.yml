@@ -26,3 +26,4 @@ services:
 
 volumes:
   study_buddy_data:
+

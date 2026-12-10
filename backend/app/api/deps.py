@@ -45,3 +45,4 @@ def require_roles(*allowed_roles: str) -> Callable:
         return user
 
     return _checker
+

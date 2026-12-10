@@ -125,3 +125,4 @@ def submit_diagnostic(
     profile.diagnostic_completed = True
     db.commit()
     return adaptive_engine.get_recommendations(db, user.id)
+

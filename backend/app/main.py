@@ -62,3 +62,4 @@ app.include_router(flashcards.router, prefix=prefix, dependencies=api_deps)
 app.include_router(gamification.router, prefix=prefix, dependencies=api_deps)
 app.include_router(teacher.router, prefix=prefix, dependencies=api_deps)
 app.include_router(responsible_ai.router, prefix=prefix, dependencies=api_deps)
+

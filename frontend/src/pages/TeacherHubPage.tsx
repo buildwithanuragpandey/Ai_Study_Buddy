@@ -106,3 +106,4 @@ export const TeacherHubPage: React.FC = () => {
     </div>
   );
 };
+

@@ -24,3 +24,4 @@
 ## Known Limitations
 - Zero hallucinations or 100% safety cannot be guaranteed by any LLM guardrail system.
 - Borderline written exam answers (`35%–75%` rubric score) are flagged with `needs_human_review=True` for instructor oversight.
+

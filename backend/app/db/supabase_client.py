@@ -26,3 +26,4 @@ def get_supabase_client() -> Optional[object]:
             logger.warning("Failed to initialize Supabase client", extra={"extra_data": {"error": str(exc)}})
             return None
     return _supabase_client
+

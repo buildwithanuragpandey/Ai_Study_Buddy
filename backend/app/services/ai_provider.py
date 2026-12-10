@@ -343,3 +343,4 @@ class AIProviderManager:
 
 
 ai_provider = AIProviderManager()
+

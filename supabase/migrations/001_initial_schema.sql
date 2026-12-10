@@ -322,3 +322,4 @@ CREATE POLICY "Users view own xp_transactions" ON public.xp_transactions FOR SEL
 CREATE POLICY "Teachers manage own classes" ON public.classes FOR ALL USING (auth.uid() = teacher_id);
 CREATE POLICY "Members view class membership" ON public.class_members FOR SELECT USING (auth.uid() = student_id);
 CREATE POLICY "Teachers manage class assignments" ON public.assignments FOR ALL USING (auth.uid() = teacher_id);
+

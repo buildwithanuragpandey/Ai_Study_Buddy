@@ -114,8 +114,8 @@ def generate_mindmap(
         raise HTTPException(status_code=400, detail=guard.reason)
 
     prompt = (
-        f"Create a mind map for '{guard.sanitized_text}' using Graphviz DOT language. "
-        "Output ONLY DOT code starting with 'digraph G {'."
+        f"Create a mind map for '{guard.sanitized_text}' using simple Graphviz DOT syntax. "
+        'Output ONLY lines of `"Parent" -> "Child";` inside `digraph G { ... }` (8 to 14 edges, no subgraphs).'
     )
     res = ai_provider.generate(prompt=prompt, system_prompt="You are a Graphviz DOT expert.")
     dot_code = res.content.strip()
@@ -126,8 +126,31 @@ def generate_mindmap(
             dot_code = dot_code[3:]
         dot_code = dot_code.strip()
 
-    # Parse edges for interactive frontend rendering too
-    edges = re.findall(r'"([^"]+)"\s*->\s*"([^"]+)"', dot_code)
+    # Parse node labels and edges (supports both quoted and unquoted DOT identifiers)
+    labels = dict(re.findall(r'([a-zA-Z0-9_]+)\s*\[[^\]]*label="([^"]+)"', dot_code))
+    raw_edges = re.findall(
+        r'(?:"([^"]+)"|([a-zA-Z0-9_]+))\s*->\s*(?:"([^"]+)"|([a-zA-Z0-9_]+))',
+        dot_code,
+    )
+    edges = []
+    for a_q, a_u, b_q, b_u in raw_edges:
+        src = labels.get(a_q or a_u, a_q or a_u)
+        dst = labels.get(b_q or b_u, b_q or b_u)
+        edges.append((src, dst))
+
+    if not edges:
+        t = guard.sanitized_text
+        edges = [
+            (t, "Core Concepts"),
+            (t, "Prerequisites"),
+            (t, "Applications"),
+            (t, "Common Pitfalls"),
+            ("Core Concepts", "Definitions"),
+            ("Core Concepts", "Key Mechanisms"),
+            ("Applications", "Practice Problems"),
+        ]
+        dot_code = "digraph G {\n  rankdir=LR;\n" + "\n".join(f'  "{a}" -> "{b}";' for a, b in edges) + "\n}"
+
     nodes = list(dict.fromkeys([n for pair in edges for n in pair]))
     return {
         "topic": guard.sanitized_text,
@@ -150,3 +173,4 @@ def mistake_explainer(
         mode="concept",
         message=f"Question: {payload.question}\nMy Wrong Answer: {payload.wrong_answer}\nExplain why this is wrong and how to solve it correctly.",
     )
+

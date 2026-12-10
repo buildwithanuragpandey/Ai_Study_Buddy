@@ -29,3 +29,4 @@ docker compose up --build
 - **Frontend**: Deploy `frontend/` to Vercel (`npm run build`, output `dist/`), setting `VITE_API_BASE_URL` to your FastAPI URL.
 - **Backend**: Deploy `backend/` to Render, Railway, Cloud Run, or Fly.io using `backend/Dockerfile`.
 - **Database**: Apply `supabase/migrations/001_initial_schema.sql` in Supabase SQL Editor and set `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `DATABASE_URL`.
+

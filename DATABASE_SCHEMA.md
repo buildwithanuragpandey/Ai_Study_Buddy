@@ -16,3 +16,4 @@
 - **Teacher & Institutional**: `classes`, `class_members`, `assignments`
 
 All user-owned tables enforce **Row Level Security (RLS)** in PostgreSQL and `user_id` scoping in FastAPI dependencies.
+

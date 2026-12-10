@@ -111,3 +111,4 @@ def init_db() -> None:
     Base.metadata.create_all(bind=engine)
     with SessionLocal() as db:
         seed_knowledge_graph(db)
+

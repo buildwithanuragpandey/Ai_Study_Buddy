@@ -28,3 +28,4 @@ def configure_logging(level: str = "INFO") -> logging.Logger:
 
 
 logger = configure_logging()
+

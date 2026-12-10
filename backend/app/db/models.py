@@ -312,3 +312,4 @@ class Assignment(Base):
     difficulty = Column(String(32), nullable=False, default="intermediate")
     due_date = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), default=utcnow)
+

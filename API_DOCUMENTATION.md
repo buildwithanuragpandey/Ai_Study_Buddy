@@ -13,3 +13,4 @@ Interactive OpenAPI/Swagger docs are served at `http://localhost:8000/docs` when
 - **Gamification**: `GET /api/v1/gamification/stats`, `POST /api/v1/gamification/xp`, `GET /api/v1/gamification/leaderboard`, `GET /api/v1/gamification/analytics`
 - **Teacher & Institutional**: `POST /api/v1/teacher/classes`, `GET /api/v1/teacher/classes`, `POST /api/v1/teacher/classes/join`, `GET /api/v1/teacher/classes/{id}/analytics`, `POST /api/v1/teacher/assignments`, `GET /api/v1/teacher/assignments`
 - **Responsible AI**: `GET /api/v1/responsible-ai/status`, `POST /api/v1/responsible-ai/evaluate`, `GET /api/v1/responsible-ai/events`
+

@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Map } from "lucide-react";
 import { apiRequest } from "@/lib/api";
 import { Button, Card } from "@/components/ui/Card";
+import { Markdown } from "@/components/ui/Markdown";
 
 export const RoadmapPage: React.FC = () => {
   const qc = useQueryClient();
@@ -60,10 +61,11 @@ export const RoadmapPage: React.FC = () => {
               <h2 className="text-base font-bold">{r.topic}</h2>
               <span className="text-xs font-medium text-brand-600">{r.duration_days} Days</span>
             </div>
-            <div className="text-sm whitespace-pre-wrap text-slate-700 dark:text-slate-300">{r.plan_markdown}</div>
+            <Markdown content={r.plan_markdown} className="text-slate-700 dark:text-slate-300" />
           </Card>
         ))}
       </div>
     </div>
   );
 };
+
