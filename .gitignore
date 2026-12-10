@@ -1,2 +1,11 @@
 .env
 __pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+*.db
+data/
+test_uploads/
+frontend/node_modules/
+frontend/dist/
+.streamlit/secrets.toml
