@@ -1,7 +1,9 @@
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { Bot, Code2, FileSearch, GraduationCap, Lightbulb, RefreshCw, Send, ShieldAlert } from "lucide-react";
 import { apiRequest } from "@/lib/api";
 import { Button, Card } from "@/components/ui/Card";
+import { TutorAvatarIllustration } from "@/components/ui/Illustrations";
 import { Markdown } from "@/components/ui/Markdown";
 
 const MODES = [
@@ -73,10 +75,12 @@ export const TutorPage: React.FC = () => {
           const Icon = m.icon;
           const active = mode === m.id;
           return (
-            <button
+            <motion.button
               key={m.id}
+              whileHover={{ y: -2, scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => setMode(m.id)}
-              className={`text-left rounded-2xl border p-3 transition-all ${
+              className={`text-left rounded-2xl border p-3 transition-colors ${
                 active
                   ? "border-brand-600 bg-brand-50/70 dark:bg-brand-900/30 shadow-sm"
                   : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300"
@@ -85,7 +89,7 @@ export const TutorPage: React.FC = () => {
               <Icon className={`h-4 w-4 mb-2 ${active ? "text-brand-600" : "text-slate-400"}`} />
               <div className="text-xs font-semibold">{m.label}</div>
               <div className="text-[11px] text-slate-500 line-clamp-2 mt-0.5">{m.desc}</div>
-            </button>
+            </motion.button>
           );
         })}
       </div>
@@ -112,7 +116,7 @@ export const TutorPage: React.FC = () => {
         <div className="flex-1 overflow-y-auto py-4 space-y-4">
           {messages.length === 0 && (
             <div className="h-full flex flex-col items-center justify-center text-center text-slate-400 text-sm px-4">
-              <Bot className="h-8 w-8 mb-2 text-brand-500" />
+              <TutorAvatarIllustration className="h-20 w-20 mb-2" />
               <p className="font-medium text-slate-600 dark:text-slate-300">
                 Active Mode: {MODES.find((m) => m.id === mode)?.label}
               </p>
@@ -122,7 +126,13 @@ export const TutorPage: React.FC = () => {
             </div>
           )}
           {messages.map((m, idx) => (
-            <div key={idx} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2 }}
+              className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
+            >
               <div
                 className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm ${
                   m.role === "user"
@@ -142,8 +152,22 @@ export const TutorPage: React.FC = () => {
                   </div>
                 )}
               </div>
-            </div>
+            </motion.div>
           ))}
+          {loading && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex justify-start">
+              <div className="rounded-2xl bg-slate-100 dark:bg-slate-800 px-4 py-3 flex items-center gap-1.5">
+                {[0, 1, 2].map((dot) => (
+                  <motion.span
+                    key={dot}
+                    animate={{ y: [0, -4, 0] }}
+                    transition={{ duration: 0.6, repeat: Infinity, delay: dot * 0.15 }}
+                    className="h-2 w-2 rounded-full bg-brand-500"
+                  />
+                ))}
+              </div>
+            </motion.div>
+          )}
         </div>
 
         <form onSubmit={sendMessage} className="pt-3 border-t border-slate-100 dark:border-slate-800 flex gap-2">

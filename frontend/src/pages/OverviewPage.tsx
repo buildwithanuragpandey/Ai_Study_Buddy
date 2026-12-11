@@ -28,6 +28,7 @@ import {
 import { apiRequest } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { Button, Card } from "@/components/ui/Card";
+import { HeroStudyIllustration } from "@/components/ui/Illustrations";
 
 export const OverviewPage: React.FC = () => {
   const { user } = useAuth();
@@ -63,9 +64,30 @@ export const OverviewPage: React.FC = () => {
   }));
 
   return (
-    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
+    <motion.div
+      initial="hidden"
+      animate="visible"
+      variants={{
+        hidden: { opacity: 0 },
+        visible: { opacity: 1, transition: { staggerChildren: 0.06 } },
+      }}
+      className="space-y-6"
+    >
       {/* Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-600 via-indigo-600 to-violet-600 p-6 md:p-8 text-white shadow-lg shadow-brand-600/20">
+      <motion.div
+        variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}
+        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-600 via-indigo-600 to-violet-600 p-6 md:p-8 text-white shadow-lg shadow-brand-600/20"
+      >
+        <motion.div
+          animate={{ scale: [1, 1.15, 1], opacity: [0.25, 0.4, 0.25] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-white/20 blur-3xl"
+        />
+        <motion.div
+          animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.3, 0.15] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute -bottom-16 left-1/3 h-48 w-48 rounded-full bg-indigo-300/25 blur-3xl"
+        />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="space-y-2 max-w-xl">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
@@ -101,8 +123,9 @@ export const OverviewPage: React.FC = () => {
               </Button>
             </Link>
           </div>
+          <HeroStudyIllustration className="hidden xl:block w-52 h-36 shrink-0" />
         </div>
-      </div>
+      </motion.div>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
