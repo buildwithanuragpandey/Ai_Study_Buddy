@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { AnimatePresence, motion } from "framer-motion";
 import { Layers, RotateCw } from "lucide-react";
 import { apiRequest } from "@/lib/api";
 import { Button, Card } from "@/components/ui/Card";
@@ -73,9 +74,19 @@ export const FlashcardsPage: React.FC = () => {
                   </div>
                   <div
                     onClick={() => setFlipped((p) => ({ ...p, [c.id]: !p[c.id] }))}
-                    className="cursor-pointer rounded-xl bg-slate-50 dark:bg-slate-800/70 p-4 min-h-[100px] flex items-center justify-center text-center text-sm font-medium"
+                    className="cursor-pointer rounded-xl bg-slate-50 dark:bg-[#1C2138] p-4 min-h-[110px] flex items-center justify-center text-center text-sm font-medium overflow-hidden"
                   >
-                    {isFlipped ? c.back : c.front}
+                    <AnimatePresence mode="wait">
+                      <motion.span
+                        key={isFlipped ? "back" : "front"}
+                        initial={{ opacity: 0, rotateX: 18 }}
+                        animate={{ opacity: 1, rotateX: 0 }}
+                        exit={{ opacity: 0, rotateX: -18 }}
+                        transition={{ duration: 0.18 }}
+                      >
+                        {isFlipped ? c.back : c.front}
+                      </motion.span>
+                    </AnimatePresence>
                   </div>
                 </div>
                 <div className="flex items-center justify-between gap-2">

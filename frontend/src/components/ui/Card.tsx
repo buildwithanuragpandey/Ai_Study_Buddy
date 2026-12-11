@@ -4,7 +4,7 @@ import { clsx } from "clsx";
 export const Card: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className, children, ...props }) => (
   <div
     className={clsx(
-      "rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm shadow-sm transition-all duration-200",
+      "rounded-2xl border border-slate-200/70 dark:border-white/10 bg-white/80 dark:bg-[#14182B]/75 backdrop-blur-md shadow-[0_8px_30px_rgba(15,23,42,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)] hover:border-brand-300/60 dark:hover:border-brand-500/30 transition-all duration-200",
       className
     )}
     {...props}
@@ -18,10 +18,10 @@ export const Button: React.FC<
 > = ({ variant = "primary", className, children, ...props }) => {
   const variants = {
     primary:
-      "bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white shadow-sm shadow-brand-600/20",
+      "bg-gradient-to-r from-brand-600 to-violet-600 hover:from-brand-700 hover:to-violet-700 text-white shadow-sm shadow-brand-600/20",
     secondary:
-      "bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border border-slate-200/60 dark:border-slate-700/60",
-    ghost: "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300",
+      "bg-slate-100 hover:bg-slate-200/80 dark:bg-[#1C2138] dark:hover:bg-[#242A45] text-slate-900 dark:text-slate-100 border border-slate-200/60 dark:border-slate-700/60",
+    ghost: "hover:bg-slate-100 dark:hover:bg-[#1C2138] text-slate-700 dark:text-slate-300",
     danger: "bg-rose-600 hover:bg-rose-700 text-white shadow-sm",
   };
   return (

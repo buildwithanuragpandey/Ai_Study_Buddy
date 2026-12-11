@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { Copy, Network } from "lucide-react";
+import { Copy, Network, ZoomIn, ZoomOut } from "lucide-react";
 import { apiRequest } from "@/lib/api";
 import { Button, Card } from "@/components/ui/Card";
 
@@ -8,6 +8,7 @@ export const MindMapsPage: React.FC = () => {
   const [topic, setTopic] = useState("");
   const [data, setData] = useState<any>(null);
   const [copied, setCopied] = useState(false);
+  const [zoom, setZoom] = useState(1);
 
   const genMutation = useMutation({
     mutationFn: () =>
@@ -87,11 +88,27 @@ export const MindMapsPage: React.FC = () => {
           <Card className="p-5 space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold">Visual Mind Map ({nodes.length} concepts)</h2>
-              <span className="text-xs text-slate-500">{edges.length} connections</span>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setZoom((z) => Math.max(0.6, Number((z - 0.15).toFixed(2))))}
+                  className="rounded-lg p-1.5 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-[#1C2138]"
+                  aria-label="Zoom out"
+                >
+                  <ZoomOut className="h-3.5 w-3.5" />
+                </button>
+                <span className="text-xs text-slate-500 w-10 text-center">{Math.round(zoom * 100)}%</span>
+                <button
+                  onClick={() => setZoom((z) => Math.min(1.6, Number((z + 0.15).toFixed(2))))}
+                  className="rounded-lg p-1.5 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-[#1C2138]"
+                  aria-label="Zoom in"
+                >
+                  <ZoomIn className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
             {nodes.length > 0 ? (
-              <div className="overflow-x-auto rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 p-2">
-                <svg width={svgWidth} height={svgHeight} className="mx-auto">
+              <div className="overflow-x-auto rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-[#0B0D18]/60 p-2">
+                <svg width={svgWidth * zoom} height={svgHeight * zoom} viewBox={`0 0 ${svgWidth} ${svgHeight}`} className="mx-auto">
                   {edges.map((e, i) => {
                     const p1 = posMap[e.from];
                     const p2 = posMap[e.to];

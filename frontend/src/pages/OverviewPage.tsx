@@ -4,14 +4,15 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
+  BookOpen,
   Bot,
   Clock,
   FileText,
   Flame,
   HelpCircle,
+  Play,
   Sparkles,
   Target,
-  Timer,
   TrendingUp,
 } from "lucide-react";
 import {
@@ -57,11 +58,17 @@ export const OverviewPage: React.FC = () => {
   const todayMinutes = stats?.today_minutes || 0;
   const goalPct = Math.min(100, Math.round((todayMinutes / goalMinutes) * 100));
   const topRec = recs?.recommendations?.[0];
-  const masteryChartData = (profile?.topic_masteries || []).slice(0, 6).map((m: any) => ({
+  const topicMasteries: any[] = profile?.topic_masteries || [];
+
+  const masteryChartData = topicMasteries.slice(0, 6).map((m) => ({
     topic: m.topic_name.length > 14 ? m.topic_name.slice(0, 12) + "…" : m.topic_name,
     Mastery: Math.round(m.mastery_score),
     Confidence: Math.round(m.confidence_rating),
   }));
+
+  const radius = 20;
+  const circumference = 2 * Math.PI * radius;
+  const strokeDashoffset = circumference - (goalPct / 100) * circumference;
 
   return (
     <motion.div
@@ -69,83 +76,83 @@ export const OverviewPage: React.FC = () => {
       animate="visible"
       variants={{
         hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { staggerChildren: 0.06 } },
+        visible: { opacity: 1, transition: { staggerChildren: 0.05 } },
       }}
       className="space-y-6"
     >
-      {/* Hero Banner */}
+      {/* Compact Premium Hero Banner */}
       <motion.div
-        variants={{ hidden: { opacity: 0, y: 12 }, visible: { opacity: 1, y: 0 } }}
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-600 via-indigo-600 to-violet-600 p-6 md:p-8 text-white shadow-lg shadow-brand-600/20"
+        variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}
+        className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-600 via-violet-600 to-indigo-600 px-6 py-6 md:px-8 md:py-7 text-white shadow-lg shadow-brand-600/20"
       >
         <motion.div
-          animate={{ scale: [1, 1.15, 1], opacity: [0.25, 0.4, 0.25] }}
+          animate={{ scale: [1, 1.15, 1], opacity: [0.22, 0.35, 0.22] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-white/20 blur-3xl"
+          className="pointer-events-none absolute -right-10 -top-10 h-52 w-52 rounded-full bg-white/20 blur-3xl"
         />
-        <motion.div
-          animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.3, 0.15] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute -bottom-16 left-1/3 h-48 w-48 rounded-full bg-indigo-300/25 blur-3xl"
-        />
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
           <div className="space-y-2 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
-              <Sparkles className="h-3.5 w-3.5" /> Personalized Study Command Center
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold backdrop-blur-sm">
+              <Sparkles className="h-3.5 w-3.5" /> STUDY BUDDY AI · Adaptive Workspace
             </div>
             <h1 className="text-2xl md:text-3xl font-bold tracking-tight">
               Welcome back, {user?.full_name || "Learner"}
             </h1>
             <p className="text-sm text-indigo-100">
-              Track your daily momentum, close prerequisite gaps, and practice with grounded AI tools.
+              Your focus today brings you one step closer to mastery.
             </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2.5">
-            <Link to="/tutor">
-              <Button className="bg-white text-brand-700 hover:bg-indigo-50 shadow-none">
-                <Bot className="h-4 w-4" /> AI Tutor
-              </Button>
-            </Link>
-            <Link to="/materials">
-              <Button className="bg-white/15 hover:bg-white/25 text-white border border-white/20 shadow-none">
-                <FileText className="h-4 w-4" /> Upload PDF
-              </Button>
-            </Link>
-            <Link to="/quizzes">
-              <Button className="bg-white/15 hover:bg-white/25 text-white border border-white/20 shadow-none">
-                <HelpCircle className="h-4 w-4" /> Quick Quiz
-              </Button>
-            </Link>
-            <Link to="/analytics">
-              <Button className="bg-white/15 hover:bg-white/25 text-white border border-white/20 shadow-none">
-                <Timer className="h-4 w-4" /> Focus Timer
-              </Button>
-            </Link>
+            <div className="flex flex-wrap gap-2.5 pt-2">
+              <Link to="/my-learning">
+                <Button className="bg-white text-brand-700 hover:bg-indigo-50 shadow-none">
+                  <Play className="h-4 w-4 fill-current" /> Continue Learning
+                </Button>
+              </Link>
+              <Link to="/tutor">
+                <Button className="bg-white/15 hover:bg-white/25 text-white border border-white/20 shadow-none">
+                  <Bot className="h-4 w-4" /> AI Tutor
+                </Button>
+              </Link>
+              <Link to="/materials">
+                <Button className="bg-white/15 hover:bg-white/25 text-white border border-white/20 shadow-none">
+                  <FileText className="h-4 w-4" /> Upload Material
+                </Button>
+              </Link>
+              <Link to="/quizzes">
+                <Button className="bg-white/15 hover:bg-white/25 text-white border border-white/20 shadow-none">
+                  <HelpCircle className="h-4 w-4" /> Quick Quiz
+                </Button>
+              </Link>
+            </div>
           </div>
           <HeroStudyIllustration className="hidden xl:block w-52 h-36 shrink-0" />
         </div>
       </motion.div>
 
-      {/* KPI Cards */}
+      {/* 4 Refined Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="p-5 hover:-translate-y-0.5">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
-            <span>Daily Learning Goal</span>
-            <Target className="h-4 w-4 text-brand-500" />
+        <Card className="p-5 flex items-center justify-between hover:-translate-y-0.5">
+          <div>
+            <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
+              <Target className="h-3.5 w-3.5 text-brand-500" /> Daily Learning Goal
+            </div>
+            <div className="mt-2 text-2xl font-bold">
+              {todayMinutes} <span className="text-sm font-medium text-slate-400">/ {goalMinutes}m</span>
+            </div>
           </div>
-          <div className="mt-2 flex items-baseline justify-between">
-            <span className="text-2xl font-bold">
-              {todayMinutes} / {goalMinutes}m
-            </span>
-            <span className="text-xs font-semibold text-brand-600">{goalPct}%</span>
-          </div>
-          <div className="mt-2.5 h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-            <div
-              className="h-full bg-gradient-to-r from-brand-500 to-indigo-500 rounded-full transition-all"
-              style={{ width: `${goalPct}%` }}
+          <svg className="h-14 w-14 -rotate-90" viewBox="0 0 52 52">
+            <circle cx="26" cy="26" r={radius} fill="none" stroke="currentColor" strokeWidth="5" className="text-slate-100 dark:text-slate-800" />
+            <circle
+              cx="26"
+              cy="26"
+              r={radius}
+              fill="none"
+              stroke="#6366f1"
+              strokeWidth="5"
+              strokeLinecap="round"
+              strokeDasharray={circumference}
+              strokeDashoffset={strokeDashoffset}
             />
-          </div>
+          </svg>
         </Card>
 
         <Card className="p-5 hover:-translate-y-0.5">
@@ -155,7 +162,7 @@ export const OverviewPage: React.FC = () => {
           </div>
           <div className="mt-2 text-2xl font-bold">{stats?.streak ?? 0} Days</div>
           <div className="mt-1 text-xs text-slate-500">
-            Rank: <span className="font-semibold text-brand-600">{stats?.level || "Beginner"}</span> · {stats?.xp ?? 0} XP
+            Rank: <span className="font-semibold text-brand-600 dark:text-brand-400">{stats?.level || "Beginner"}</span> · {stats?.xp ?? 0} XP
           </div>
         </Card>
 
@@ -171,7 +178,7 @@ export const OverviewPage: React.FC = () => {
         <Card className="p-5 hover:-translate-y-0.5">
           <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
             <span>Overall Topic Mastery</span>
-            <TrendingUp className="h-4 w-4 text-indigo-500" />
+            <TrendingUp className="h-4 w-4 text-violet-500" />
           </div>
           <div className="mt-2 text-2xl font-bold">{Math.round(recs?.overall_mastery ?? 0)}%</div>
           <div className="mt-1 text-xs text-slate-500">
@@ -180,7 +187,65 @@ export const OverviewPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* Charts + Recommended Next Action */}
+      {/* Continue Learning Section */}
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-base font-bold tracking-tight">Continue Learning</h2>
+          <Link to="/my-learning" className="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">
+            View all topics →
+          </Link>
+        </div>
+
+        {topicMasteries.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {topicMasteries.slice(0, 3).map((m) => (
+              <Card key={m.topic_id} className="p-5 flex flex-col justify-between space-y-4 hover:-translate-y-0.5">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-[11px] font-semibold">
+                    <span className="text-brand-600 dark:text-brand-400">{m.subject_name}</span>
+                    <span className="capitalize text-slate-400">{m.recommended_difficulty}</span>
+                  </div>
+                  <div className="text-sm font-bold">{m.topic_name}</div>
+                  <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div
+                      className="h-full bg-gradient-to-r from-brand-500 to-violet-500 rounded-full"
+                      style={{ width: `${Math.round(m.mastery_score)}%` }}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] text-slate-500">
+                    <span>{Math.round(m.mastery_score)}% mastery</span>
+                    <span>Next review: {m.interval_days}d</span>
+                  </div>
+                </div>
+                <Link to="/my-learning">
+                  <Button variant="secondary" className="w-full text-xs py-1.5">
+                    Continue
+                  </Button>
+                </Link>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <Card className="p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-dashed">
+            <div className="flex items-center gap-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-50 dark:bg-brand-900/30 text-brand-600">
+                <BookOpen className="h-5 w-5" />
+              </div>
+              <div>
+                <div className="text-sm font-semibold">Start your adaptive learning journey</div>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Log your first topic assessment in My Learning or take a Quick Quiz to unlock personalized mastery tracking.
+                </p>
+              </div>
+            </div>
+            <Link to="/my-learning">
+              <Button className="shrink-0 text-xs">Explore Topics</Button>
+            </Link>
+          </Card>
+        )}
+      </div>
+
+      {/* Weekly Performance + AI Recommended Next Action */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="p-6 lg:col-span-2">
           <div className="flex items-center justify-between mb-4">
@@ -190,27 +255,42 @@ export const OverviewPage: React.FC = () => {
             </div>
           </div>
           <div className="h-64">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={analytics?.daily_series || []}>
-                <defs>
-                  <linearGradient id="studyGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#4f46e5" stopOpacity={0.02} />
-                  </linearGradient>
-                </defs>
-                <XAxis dataKey="date" tick={{ fontSize: 11 }} tickFormatter={(v) => v.slice(5)} />
-                <YAxis tick={{ fontSize: 11 }} />
-                <Tooltip />
-                <Area type="monotone" dataKey="minutes" stroke="#4f46e5" strokeWidth={2.5} fill="url(#studyGrad)" />
-              </AreaChart>
-            </ResponsiveContainer>
+            {(analytics?.daily_series || []).some((d: any) => d.minutes > 0) ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={analytics?.daily_series || []}>
+                  <defs>
+                    <linearGradient id="studyGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#6366f1" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#6366f1" stopOpacity={0.02} />
+                    </linearGradient>
+                  </defs>
+                  <XAxis dataKey="date" tick={{ fontSize: 11 }} tickFormatter={(v) => v.slice(5)} />
+                  <YAxis tick={{ fontSize: 11 }} />
+                  <Tooltip />
+                  <Area type="monotone" dataKey="minutes" stroke="#6366f1" strokeWidth={2.5} fill="url(#studyGrad)" />
+                </AreaChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="h-full flex flex-col items-center justify-center text-center rounded-xl border border-dashed border-slate-200 dark:border-slate-800 p-6">
+                <Clock className="h-7 w-7 text-brand-500 mb-2" />
+                <div className="text-sm font-semibold">No study sessions logged this week</div>
+                <p className="text-xs text-slate-500 mt-1 max-w-xs">
+                  Complete a Focus Timer session or Quick Quiz to see your daily study trend here.
+                </p>
+                <Link to="/analytics" className="mt-3">
+                  <Button variant="secondary" className="text-xs py-1.5">
+                    Start Focus Timer
+                  </Button>
+                </Link>
+              </div>
+            )}
           </div>
         </Card>
 
         <Card className="p-6 flex flex-col justify-between space-y-4 border-brand-200/60 dark:border-brand-800/50">
           <div className="space-y-3">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 dark:bg-brand-900/40 px-2.5 py-1 text-xs font-semibold text-brand-700 dark:text-brand-200">
-              <Sparkles className="h-3.5 w-3.5" /> Recommended Next Action
+              <Sparkles className="h-3.5 w-3.5" /> AI Recommended Next Action
             </span>
             {topRec ? (
               <>
@@ -218,24 +298,26 @@ export const OverviewPage: React.FC = () => {
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{topRec.reason}</p>
                 <div className="text-xs text-slate-500">
                   Suggested difficulty:{" "}
-                  <span className="font-semibold capitalize text-brand-600">{topRec.recommended_difficulty}</span>
+                  <span className="font-semibold capitalize text-brand-600 dark:text-brand-400">
+                    {topRec.recommended_difficulty}
+                  </span>
                 </div>
               </>
             ) : (
               <p className="text-sm text-slate-500">
-                Log a topic score in My Learning to unlock prerequisite-aware recommendations.
+                Complete a topic check-in in My Learning to receive prerequisite-aware recommendations.
               </p>
             )}
           </div>
           <Link to="/my-learning">
             <Button className="w-full justify-between">
-              Open Adaptive Plan <ArrowRight className="h-4 w-4" />
+              Start Learning <ArrowRight className="h-4 w-4" />
             </Button>
           </Link>
         </Card>
       </div>
 
-      {/* Mastery vs Confidence Chart + Revisions + Recent Activities */}
+      {/* Mastery vs Confidence + Spaced Revisions + Recent Activities */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="p-6">
           <h2 className="text-base font-semibold mb-1">Mastery vs. Confidence</h2>
@@ -248,7 +330,7 @@ export const OverviewPage: React.FC = () => {
                   <YAxis domain={[0, 100]} tick={{ fontSize: 10 }} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 11 }} />
-                  <Bar dataKey="Mastery" fill="#4f46e5" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="Mastery" fill="#6366f1" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="Confidence" fill="#10b981" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
